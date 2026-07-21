@@ -72,10 +72,29 @@ Status: `Ready`
 
 ## Target 3: Rotations
 
-Status: `Ready`
+Status: `Done`
 
-- `Rotation` core ops on `Shape[4]` quaternions: `compose`, `inverse`,
-  `apply` `(4),(3)->(3)`.
+`Rotation` core ops on quaternions (scipy scalar-last `[x, y, z, w]`), in
+`ppspatial/_transform.py`:
+
+| Function | Status | Notes |
+|---|---|---|
+| `compose(q1, q2)` | `Done` | Hamilton product; the rotation "q1 after q2" |
+| `inverse(q)` | `Done` | conjugate over squared norm; `Rotation.inv()` for unit q |
+| `apply(q, v)` | `Done` | rotate a 3-vector; matches `Rotation.apply` componentwise |
+
+`compose`/`inverse` are raw quaternion algebra (no normalization): for unit
+quaternions they agree with scipy, and since `q` and `-q` are the same
+rotation they may differ from `scipy.as_quat()` by an overall sign while
+acting identically on vectors. `apply` is sign-invariant.
+
+**Compiler gap — frozen (fixed-size) core dimensions.** The natural
+signatures are `(4),(4)->(4)` and `(4),(3)->(3)` with NumPy *frozen* integer
+dims. postpyc's layout-signature parser currently accepts symbolic names only
+(`[a-z][a-z0-9_]*`), not integer literals, so these kernels use symbolic dims
+(`(q),(q)->(q)`, `(q),(v)->(v)`) — functionally correct but not enforcing
+length 4/3 at the NumPy level. File upstream with a minimal reproducer (working
+rule #2) alongside the frozen-dim request.
 
 ## Blocked on postpython compiler capabilities
 

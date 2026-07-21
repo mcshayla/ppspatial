@@ -9,13 +9,13 @@ time.
 
 Function families implemented
 ------------------------------
-Distance (_distance) : euclidean, sqeuclidean, cityblock, chebyshev,
-                       cosine, correlation, minkowski
-Pairwise (_pairwise) : cdist
+Distance (_distance)  : euclidean, sqeuclidean, cityblock, chebyshev,
+                        cosine, correlation, minkowski
+Pairwise (_pairwise)  : cdist
+Transforms (_transform): compose, inverse, apply (quaternion rotation ops)
 
 Roadmap (not yet implemented)
 ------------------------------
-Transforms           : Rotation core ops on Shape[4] quaternions
 Blocked on compiler  : pdist condensed form (computed core dim n(n-1)/2),
                        KDTree / ConvexHull / Delaunay
 See ROADMAP.md for status and upstream postpython requests.
@@ -34,6 +34,7 @@ from ppspatial._distance import (
     minkowski,
 )
 from ppspatial._pairwise import cdist
+from ppspatial._transform import compose, inverse, apply
 
 __all__ = [
     "euclidean",
@@ -44,6 +45,9 @@ __all__ = [
     "correlation",
     "minkowski",
     "cdist",
+    "compose",
+    "inverse",
+    "apply",
 ]
 
 # __native_available__ is True when AT LEAST ONE kernel has been replaced by
